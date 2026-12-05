@@ -1,10 +1,13 @@
-import { useState } from "react";
+import { useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { GitBranch, Users, Crown } from "lucide-react";
 import { genealogicalTree, sajjadgaanTree, spiritualTree } from "../data/lineage";
 import LineageTreeView from "../components/lineage/LineageTreeView";
 import SajjadaNasheenCard from "../components/lineage/SajjadaNasheenCard";
 
 type LineageTab = "spiritual" | "genealogical" | "sajjadgaan";
+
+const VALID_TABS: LineageTab[] = ["spiritual", "genealogical", "sajjadgaan"];
 
 const TABS: {
   id: LineageTab;
@@ -37,7 +40,18 @@ const TABS: {
 ];
 
 export default function Lineage() {
-  const [activeTab, setActiveTab] = useState<LineageTab>("spiritual");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tabParam = searchParams.get("tab") as LineageTab | null;
+  const activeTab: LineageTab =
+    tabParam && VALID_TABS.includes(tabParam) ? tabParam : "spiritual";
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const handleTabChange = (nextTab: LineageTab) => {
+    setSearchParams({ tab: nextTab });
+  };
 
   return (
     <main className="mx-auto max-w-6xl space-y-8 px-4 py-12">
@@ -55,11 +69,7 @@ export default function Lineage() {
       </div>
 
       {/* Glass pill tab switcher */}
-      <div
-        role="tablist"
-        aria-label="Lineage trees"
-        className="flex flex-wrap gap-3"
-      >
+      <div role="tablist" aria-label="Lineage trees" className="flex flex-wrap gap-3">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -69,7 +79,7 @@ export default function Lineage() {
               type="button"
               role="tab"
               aria-selected={isActive}
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => handleTabChange(tab.id)}
               className={`inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-left transition-all ${
                 isActive
                   ? "bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-md"
