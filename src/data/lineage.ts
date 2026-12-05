@@ -254,27 +254,27 @@ export const sajjadgaanTree: LineageNode[] = [
   },
   {
     order: 13,
-    name: "Hazrat Shah Ali Ahmad (Rahmatullah Alaih)",
-  },
-  {
-    order: 14,
-    name: "Hazrat Shah Afaq Ahmad (Rahmatullah Alaih)",
-  },
-  {
-    order: 15,
     name: "Hazrat Shah Faqeer Ahmad (Rahmatullah Alaih)",
   },
   {
-    order: 16,
+    order: 14,
+    name: "Hazrat Shah Ali Ahmad (Rahmatullah Alaih)",
+  },
+  {
+    order: 15,
     name: "Hazrat Shah Darwaish Ahmad (Rahmatullah Alaih)",
   },
   {
-    order: 17,
+    order: 16,
     name: "Hazrat Haji Shah Iltafat Ahmad (Rahmatullah Alaih)",
   },
   {
-    order: 18,
+    order: 17,
     name: "Hazrat Shah Hayat Ahmad (Rahmatullah Alaih)",
+  },
+  {
+    order: 18,
+    name: "Hazrat Shah Afaq Ahmad (Rahmatullah Alaih)",
   },
   {
     order: 19,
