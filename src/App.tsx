@@ -4,6 +4,7 @@ import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import Index from "./pages/Index";
 import Saints from "./pages/Saints";
+import Lineage from "./pages/Lineage";
 import Series from "./pages/Series";
 import Poetry from "./pages/Poetry";
 import Places from "./pages/Places";
@@ -20,6 +21,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/saints" element={<Saints />} />
+              <Route path="/lineage" element={<Lineage />} />
               <Route path="/series" element={<Series />} />
               <Route path="/poetry" element={<Poetry />} />
               <Route path="/places" element={<Places />} />

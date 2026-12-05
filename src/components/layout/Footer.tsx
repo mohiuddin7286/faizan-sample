@@ -37,6 +37,7 @@ export default function Footer() {
 
             <nav className="flex flex-wrap gap-5 text-xs font-medium text-slate-600">
               <Link to="/saints" className="hover:text-orange-600">Silsila</Link>
+              <Link to="/lineage" className="hover:text-orange-600">Lineage</Link>
               <Link to="/series" className="hover:text-orange-600">Series</Link>
               <Link to="/poetry" className="hover:text-orange-600">Kalaam</Link>
               <Link to="/places" className="hover:text-orange-600">Rudauli Shareef</Link>

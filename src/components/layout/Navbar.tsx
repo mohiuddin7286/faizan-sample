@@ -6,6 +6,7 @@ import LanguageSwitcher from "./LanguageSwitcher";
 const LINKS = [
   { to: "/", label: "Home" },
   { to: "/saints", label: "Saints" },
+  { to: "/lineage", label: "Lineage" },
   { to: "/series", label: "Series" },
   { to: "/poetry", label: "Kalaam" },
   { to: "/places", label: "Sacred Places" },
@@ -36,12 +37,12 @@ export default function Navbar() {
           </div>
         </Link>
 
-        <div className="hidden items-center gap-5 lg:flex">
+        <div className="hidden items-center gap-4 lg:flex xl:gap-5">
           {LINKS.map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className={`text-sm font-medium transition-colors ${
+              className={`whitespace-nowrap text-sm font-medium transition-colors ${
                 pathname === l.to
                   ? "font-semibold text-orange-600"
                   : "text-slate-600 hover:text-[#111827]"
